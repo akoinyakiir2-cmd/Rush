@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <title>RUSH — Your ride, your way</title>
+  <style>
+    :root{--bg:#0d0d0e;--panel:#19191b;--gold:#d9ad50;--gold2:#f2cf7a;--muted:#a6a6a6;--line:#333}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif}
+    .wrap{max-width:520px;margin:auto;min-height:100vh;padding:22px 18px 100px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}
+    .brand{font-size:34px;font-weight:900;letter-spacing:3px;color:var(--gold)}
+    .tag{font-size:11px;color:#bdbdbd;letter-spacing:1px}
+    .avatar{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold)}
+    h1{font-size:27px;line-height:1.15;margin:0 0 8px} .sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+    .gold{color:var(--gold2)}
+    .role{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+    button{font:inherit;cursor:pointer}
+    .role button{border:1px solid #484034;border-radius:13px;background:var(--panel);color:#ddd;padding:14px;font-weight:700}
+    .role button.active{background:var(--gold);color:#17130a;border-color:var(--gold)}
+    .map{height:220px;border-radius:18px;overflow:hidden;position:relative;background:
+      linear-gradient(25deg,transparent 46%,#393939 47%,#393939 49%,transparent 50%),
+      linear-gradient(115deg,transparent 43%,#303030 44%,#303030 46%,transparent 47%),
+      linear-gradient(75deg,transparent 62%,#383838 63%,#383838 65%,transparent 66%),
+      repeating-linear-gradient(0deg,#222 0 2px,#1b1b1b 2px 38px),
+      repeating-linear-gradient(90deg,#242424 0 2px,#1a1a1a 2px 48px);
+      border:1px solid #39332a}
+    .map:after{content:"";position:absolute;width:12px;height:12px;background:var(--gold);border:5px solid #6b542a;border-radius:50%;left:48%;top:43%;box-shadow:0 0 0 8px #d9ad5022}
+    .maplabel{position:absolute;left:14px;top:13px;background:#111d;color:#eee;padding:8px 11px;border-radius:9px;font-size:12px}
+    .mapnote{position:absolute;bottom:13px;right:13px;background:#111d;color:#d9ad50;padding:8px 10px;border-radius:9px;font-size:11px}
+    .card{background:var(--panel);border:1px solid #302d27;border-radius:17px;padding:17px;margin-top:16px}
+    label{display:block;color:#aaa;font-size:12px;margin:0 0 7px}
+    input,select{width:100%;background:#101012;border:1px solid #3c3c3c;border-radius:10px;padding:14px;color:#fff;font-size:15px;outline:none;margin-bottom:13px}
+    input:focus,select:focus{border-color:var(--gold)}
+    .primary{width:100%;background:var(--gold);color:#17130a;border:0;border-radius:12px;padding:15px;font-weight:800;margin-top:4px}
+    .primary:active{transform:scale(.99)}
+    .hint{font-size:11px;color:#888;line-height:1.5;margin:12px 2px 0}
+    .section-title{font-size:17px;margin:22px 0 10px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+    .feature{background:#171719;border:1px solid #292929;border-radius:12px;padding:13px 8px;text-align:center;font-size:11px;color:#ccc}
+    .feature b{display:block;font-size:20px;margin-bottom:7px}
+    nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #292929;display:flex;justify-content:center;z-index:5}
+    nav .inner{max-width:520px;width:100%;display:flex;justify-content:space-around;padding:12px 8px calc(12px + env(safe-area-inset-bottom))}
+    nav button{background:none;border:0;color:#999;font-size:11px;display:grid;gap:5px;justify-items:center}
+    nav button.active{color:var(--gold)}
+    .notice{display:none;margin-top:12px;border:1px solid #5a4825;background:#2a2111;color:#f2cf7a;padding:12px;border-radius:10px;font-size:13px}
+    @media(min-width:700px){body{background:radial-gradient(circle at top,#262016,#0d0d0e 55%)}.wrap{margin-top:24px;margin-bottom:24px;background:#0d0d0e;border:1px solid #292929;border-radius:24px;min-height:calc(100vh - 48px)}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div><div class="brand">RUSH</div><div class="tag">YOUR RIDE, YOUR WAY.</div></div>
+      <div class="avatar" aria-label="Account">👤</div>
+    </header>
+    <h1>Where are you <span class="gold">going?</span></h1>
+    <p class="sub">A smarter way to move around East Africa.</p>
+
+    <div class="role" aria-label="Choose app mode">
+      <button id="passenger" class="active" type="button" onclick="setRole('passenger')">🚘 Passenger</button>
+      <button id="driver" type="button" onclick="setRole('driver')">🛞 Driver</button>
+    </div>
+
+    <div class="map" role="img" aria-label="Illustrative map preview">
+      <div class="maplabel">📍 Map preview</div>
+      <div class="mapnote">LIVE MAP COMING SOON</div>
+    </div>
+
+    <section class="card" id="passengerPanel">
+      <label for="pickup">PICKUP LOCATION</label>
+      <input id="pickup" placeholder="Enter pickup location" autocomplete="street-address">
+      <label for="destination">YOUR DESTINATION</label>
+      <input id="destination" placeholder="Where do you want to go?">
+      <label for="rideType">RIDE TYPE</label>
+      <select id="rideType"><option>RUSH Standard</option><option>RUSH Comfort</option><option>RUSH XL</option></select>
+      <button class="primary" type="button" onclick="requestRide()">Find a RUSH ride</button>
+      <div class="notice" id="notice"></div>
+      <p class="hint">This first version is a design preview. Live driver matching, GPS tracking and payments will be connected in later steps.</p>
+    </section>
+
+    <section class="card" id="driverPanel" style="display:none">
+      <h2 style="font-size:19px;margin:0 0 8px">Ready to drive?</h2>
+      <p class="sub" style="margin-bottom:15px">Join RUSH and receive ride requests from nearby passengers.</p>
+      <label for="driverName">YOUR NAME</label>
+      <input id="driverName" placeholder="Enter your full name">
+      <label for="vehicle">VEHICLE</label>
+      <select id="vehicle"><option>Car</option><option>Motorcycle (Boda)</option><option>Taxi / Van</option></select>
+      <button class="primary" type="button" onclick="driverStart()">Continue as a driver</button>
+      <div class="notice" id="driverNotice"></div>
+    </section>
+
+    <h2 class="section-title">The RUSH experience</h2>
+    <div class="features">
+      <div class="feature"><b>📍</b>Easy pickup</div>
+      <div class="feature"><b>🛡️</b>Safer rides</div>
+      <div class="feature"><b>💳</b>Easy payments</div>
+    </div>
+  </main>
+  <nav><div class="inner">
+    <button class="active" type="button"><span>⌂</span>Home</button>
+    <button type="button" onclick="setRole('passenger')"><span>🚘</span>Ride</button>
+    <button type="button" onclick="setRole('driver')"><span>🛞</span>Drive</button>
+    <button type="button" onclick="showInfo()"><span>☻</span>Account</button>
+  </div></nav>
+  <script>
+    function setRole(role){
+      const passenger=role==='passenger';
+      document.getElementById('passenger').classList.toggle('active',passenger);
+      document.getElementById('driver').classList.toggle('active',!passenger);
+      document.getElementById('passengerPanel').style.display=passenger?'block':'none';
+      document.getElementById('driverPanel').style.display=passenger?'none':'block';
+      document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('nav button')[passenger?1:2].classList.add('active');
+    }
+    function requestRide(){
+      const p=document.getElementById('pickup').value.trim();
+      const d=document.getElementById('destination').value.trim();
+      const n=document.getElementById('notice');
+      n.style.display='block';
+      n.textContent=(!p||!d)?'Please enter both your pickup and destination.':'Your trip details are ready. Live ride booking will be activated after we connect the RUSH backend.';
+    }
+    function driverStart(){
+      const name=document.getElementById('driverName').value.trim();
+      const n=document.getElementById('driverNotice');
+      n.style.display='block';
+      n.textContent=name?'Thanks, '+name+'. Driver registration will be connected in the next development stage.':'Please enter your name to continue.';
+    }
+    function showInfo(){alert('RUSH account and sign-in will be added in the next step.');}
+  </script>
+</body>
+</html>
