@@ -41,7 +41,7 @@ nav div{max-width:520px;width:100%;display:flex;justify-content:space-around;pad
 <label for="vehicle">VEHICLE</label><select id="vehicle"><option>Car</option><option>Motorcycle (Boda)</option><option>Taxi / Van</option></select>
 <button class="primary" onclick="driverStart()">Continue as a driver</button><div id="driverNotice" class="notice"></div></section>
 <h3 style="margin-top:23px">The RUSH experience</h3><div class="features"><div class="feature">📍<br>Easy pickup</div><div class="feature">🛡️<br>Safer rides</div><div class="feature">💳<br>Easy payments</div></div>
-</main><nav><div><button class="active" onclick="setRole('passenger')">⌂ Home</button><button onclick="setRole('passenger')">🚘 Ride</button><button onclick="setRole('driver')">🛞 Drive</button></div></nav>
+</main><nav><div><button class="active" onclick="setRole('driver')">⌂ Home</button><button onclick="setRole('passenger')">🚘 Ride</button><button onclick="setRole('driver')">🛞 Drive</button></div></nav>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 let map,pickupMarker,destinationMarker,currentPosition=null;
