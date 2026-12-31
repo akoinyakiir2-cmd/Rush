@@ -43,7 +43,15 @@ nav div{max-width:520px;width:100%;display:flex;justify-content:space-around;pad
 <h3 style="margin-top:23px">The RUSH experience</h3><div class="features"><div class="feature">📍<br>Easy pickup</div><div class="feature">🛡️<br>Safer rides</div><div class="feature">💳<br>Easy payments</div></div>
 </main><nav><div><button class="active" onclick="setRole('driver')">⌂ Home</button><button onclick="setRole('passenger')">🚘 Ride</button><button onclick="setRole('driver')">🛞 Drive</button></div></nav>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><scriptconst SUPABASE_URL = "YOUR_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";
+
+const rushSupabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("RUSH Supabase connected!");>
 let map,pickupMarker,destinationMarker,currentPosition=null;
 function note(t){let n=document.getElementById('notice');n.style.display='block';n.textContent=t}
 function clearNotice(){document.getElementById('notice').style.display='none'}
